@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Career Clarity | Analysis</title>
+  <meta
+    name="description"
+    content="Minimal AI Career Clarity analysis page with a two-colour radar chart and bottom floating search bar."
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="analysis-page">
+  <div class="background-glow glow-left"></div>
+  <div class="background-glow glow-right"></div>
+
+  <main class="analysis-stage">
+    <section class="analysis-topbar">
+      <div class="analysis-title-group">
+        <p class="analysis-kicker">Career Clarity</p>
+        <h1 class="analysis-page-title">Analysis</h1>
+      </div>
+
+      <div class="analysis-toolbar">
+        <span id="analysisStatus" class="sr-only">Waiting</span>
+        <button id="careerQuizButton" type="button" class="quiz-trigger" disabled>
+          Career Quiz
+        </button>
+        <a class="back-link" href="index.html">Back to landing</a>
+      </div>
+    </section>
+
+    <section class="analysis-dashboard">
+      <article class="analysis-card chart-card">
+        <div class="card-head">
+          <p class="panel-label">AI takeover map</p>
+          <div class="inline-legend">
+            <span><i class="legend-dot legend-dot-yellow"></i> best fit</span>
+            <span><i class="legend-dot legend-dot-red"></i> AI takeover</span>
+          </div>
+        </div>
+
+        <div class="chart-frame">
+          <svg id="radarChart" viewBox="0 0 620 620" aria-label="AI takeover radar chart" role="img">
+            <g id="radarGrid"></g>
+            <polygon id="riskShape" class="risk-shape"></polygon>
+            <polygon id="fitShape" class="fit-shape"></polygon>
+            <g id="riskDots"></g>
+            <g id="fitDots"></g>
+            <g id="radarLabels"></g>
+          </svg>
+        </div>
+      </article>
+
+      <article class="analysis-card summary-card">
+        <div class="card-head">
+          <p class="panel-label">Personalized career readout</p>
+        </div>
+        <div class="summary-copy">
+          <h1 id="personaTitle" class="persona-title">Preparing your analysis...</h1>
+          <p id="resultSummary" class="summary-text"></p>
+        </div>
+        <p id="resultPrompt" class="prompt-preview"></p>
+      </article>
+
+      <article class="analysis-card insights-card section-block">
+        <p class="panel-label">Key signals</p>
+        <div id="insightList" class="insight-grid"></div>
+      </article>
+
+      <article class="analysis-card wide-card">
+        <div class="wide-card-grid">
+          <section class="wide-section roles-panel section-block">
+            <div class="wide-section-head">
+              <p class="panel-label">Suggested roles</p>
+              <span class="section-hint">Best fit versus AI pressure</span>
+            </div>
+            <div id="roleList" class="role-list role-list-inline"></div>
+          </section>
+
+          <section class="wide-section courses-panel section-block">
+            <div class="wide-section-head">
+              <p class="panel-label">Courses & certificates</p>
+              <span class="section-hint">Skill boosters to act on next</span>
+            </div>
+            <div id="courseList" class="course-list course-list-inline"></div>
+          </section>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="search-dock">
+    <form id="analysisForm" class="search-shell search-shell-docked">
+      <label class="sr-only" for="analysisPrompt">Refresh analysis</label>
+      <input
+        id="analysisPrompt"
+        name="analysisPrompt"
+        type="text"
+        placeholder="Describe the person..."
+        autocomplete="off"
+      >
+      <button type="submit" class="icon-button" aria-label="Refresh analysis" title="Refresh analysis">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M79.7,58.7c-1.1,15.8-14.5,28.2-30.6,27.7c-15.5-0.5-28.4-13.3-28.9-28.8C19.7,40.9,33,27.1,49.5,26.9v11.1c0,1.7,1.9,2.8,3.4,1.8l24.7-16.6c1.3-0.9,1.3-2.7,0-3.6L52.9,2.9c-1.4-1-3.4,0.1-3.4,1.8v11.1C26.7,16,8.2,35.2,9.2,58.4c0.9,21,18.2,38.3,39.2,39.1c22.5,0.9,41.3-16.6,42.5-38.6c0.1-1.2-1-2.2-2.2-2.2h-6.8C80.7,56.6,79.8,57.5,79.7,58.7z"></path>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <section id="careerQuizModal" class="quiz-modal" hidden>
+    <div class="quiz-backdrop" data-quiz-close></div>
+    <div class="quiz-dialog" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+      <button id="quizCloseButton" type="button" class="quiz-close" aria-label="Close career quiz">x</button>
+
+      <div class="quiz-shell">
+        <div class="quiz-head">
+          <div class="quiz-head-copy">
+            <p class="panel-label">Career Quiz</p>
+            <h2 id="quizModalTitle" class="quiz-title">Learn the role faster</h2>
+          </div>
+          <div id="quizProgress" class="quiz-progress">Question 1 of 5</div>
+        </div>
+
+        <div id="quizContent" class="quiz-content"></div>
+
+        <div class="quiz-footer">
+          <button id="quizNextButton" type="button" class="quiz-next" hidden>Next question</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

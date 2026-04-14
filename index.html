@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Career Clarity</title>
+  <meta
+    name="description"
+    content="Simple AI Career Clarity landing page with a Trading Pro-style prompt bar."
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="landing-page">
+  <div class="background-glow glow-left"></div>
+  <div class="background-glow glow-right"></div>
+
+  <header class="landing-topbar">
+    <a class="landing-logo" href="index.html">Career Clarity</a>
+  </header>
+
+  <main class="landing-minimal">
+    <section class="landing-center">
+      <h1 class="landing-title">Where should we begin?</h1>
+
+      <form id="landingForm" class="landing-search">
+        <label class="sr-only" for="careerPrompt">Describe the person</label>
+        <button type="button" id="uploadTrigger" class="upload-trigger search-leading" aria-label="Upload files">
+          <span aria-hidden="true">+</span>
+        </button>
+        <input
+          id="careerPrompt"
+          name="careerPrompt"
+          type="text"
+          placeholder="Describe a student or young professional and where they want to go"
+          autocomplete="off"
+        >
+        <input
+          id="careerFiles"
+          name="careerFiles"
+          type="file"
+          class="sr-only"
+          multiple
+          accept=".pdf,.doc,.docx,.txt,.md,.csv,.json,.png,.jpg,.jpeg"
+        >
+        <button type="submit" class="landing-submit" aria-label="Analyze profile">
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div id="landingAttachments" class="landing-attachments" aria-live="polite"></div>
+
+      <div class="landing-suggestions">
+        <button type="button" class="landing-chip" data-sample="Cybersecurity student, no internship experience yet.">
+          Cybersecurity student
+        </button>
+        <button type="button" class="landing-chip" data-sample="Finance student, strong in analysis and numbers.">
+          Finance student
+        </button>
+        <button type="button" class="landing-chip" data-sample="Business student interested in operations and workflows.">
+          Business student
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
